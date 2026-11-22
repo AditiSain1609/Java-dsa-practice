@@ -1,0 +1,15 @@
+class Solution {
+    public boolean checkString(String s) {
+       int n = s.length();
+       if(n == 0 || n ==1){
+        return true;
+       }
+       for(int i = 1;i<n;i++){
+        char ch = s.charAt(i);
+        if(ch == 'a' && s.charAt(i-1) =='b'){
+         return false;
+        }
+       }
+       return true; 
+    }
+}
