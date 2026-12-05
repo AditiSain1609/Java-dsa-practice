@@ -1,0 +1,21 @@
+class Solution {
+    public boolean isHappy(int n) {
+        while(n>9){
+            n = sumSquare(n);
+        }
+        if(n==1 || n==7){return true;}
+        return false;
+    }
+
+    public int sumSquare(int i){
+        int sum=0;
+        while(i>0){
+            int temp = i%10;
+            sum+=(temp*temp);
+            i=i/10;
+        }
+        return sum;
+    }
+
+  
+}
