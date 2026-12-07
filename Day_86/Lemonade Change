@@ -1,0 +1,36 @@
+class Solution {
+    public boolean lemonadeChange(int[] bills) {
+        int pocket = 0;
+        int n = bills.length;
+        int five =0;
+        int ten =0;
+        for(int i=0;i<n;i++){
+            int current = bills[i];
+            if(current == 5){
+               five++;
+            }
+            else if(current == 10){
+                if(five ==0){
+                    return false;
+                }
+                else{
+                    five--;
+                    ten ++;
+                }
+            }
+            else if(current ==20 ){
+                 if(ten>0 && five>0){
+                    five--;
+                    ten--;
+                 }
+                 else if(five >=3){
+                    five = five-3;
+                 }
+                 else{
+                    return false;
+                 }
+            }
+        }
+        return true;
+    }
+}
