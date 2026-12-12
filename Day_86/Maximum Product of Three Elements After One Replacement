@@ -1,0 +1,17 @@
+class Solution {
+    public long maxProduct(int[] nums) {
+        long first_number = 0;
+        long second_number = 0;
+        for(int n: nums){
+            long current = Math.abs((long)n);
+            if(current > first_number){
+                second_number = first_number;
+                first_number = current;
+            }
+            else if(current > second_number ){
+                second_number = current;
+            }
+        }
+     return first_number * second_number * 100000;
+    }
+}
