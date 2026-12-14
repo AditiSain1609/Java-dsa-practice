@@ -1,0 +1,23 @@
+class Solution {
+    public int smallestRepunitDivByK(int k) {
+        if(k % 2 ==0 || k % 5 ==0){
+            return -1;
+
+        }
+        
+
+        int remender = 0;
+        
+        int n = 1;
+        int length = 0;
+        while(length <= k){
+            remender = (remender * 10 + 1) % k;
+            length++;
+ 
+            if(remender == 0){
+                return length;
+        }
+        }
+        return -1;
+    }
+}
