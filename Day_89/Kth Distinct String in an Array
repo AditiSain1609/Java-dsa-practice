@@ -1,0 +1,19 @@
+class Solution {
+    public String kthDistinct(String[] arr, int k) {
+       HashMap<String,Integer> map = new HashMap<>();
+       List<String> ans = new ArrayList<>();
+       for(String n : arr){
+        map.put(n,map.getOrDefault(n,0)+1);
+
+       } 
+       for(String n : arr){
+       if(map.get(n) ==1){
+        k--;
+        if(k==0){
+            return n;
+        }
+       }
+       }
+       return "";
+       }
+    }
